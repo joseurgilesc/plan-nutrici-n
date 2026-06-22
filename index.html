@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Planificador semanal de alimentación — Calendario interactivo para seguimiento diario de comidas">
+  <title>Calendario Semanal de Alimentación</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="app-header">
+    <h1>Calendario semanal de alimentaci&oacute;n</h1>
+    <p class="subtitle">Plan organizado por d&iacute;as para consultar de forma clara y variada.</p>
+    <p class="note">Plan basado en indicaciones nutricionales. No modificar cantidades sin consultar con la profesional de salud.</p>
+  </header>
+
+  <!-- ===== NAVEGACIÓN DE DÍAS ===== -->
+  <nav id="day-navigation" aria-label="Navegación de días">
+    <div class="day-buttons-container">
+      <button class="day-btn active" data-day="monday"    aria-label="Ver plan del día Lunes">Lunes</button>
+      <button class="day-btn"        data-day="tuesday"   aria-label="Ver plan del día Martes">Martes</button>
+      <button class="day-btn"        data-day="wednesday" aria-label="Ver plan del día Miércoles">Miércoles</button>
+      <button class="day-btn"        data-day="thursday"  aria-label="Ver plan del día Jueves">Jueves</button>
+      <button class="day-btn"        data-day="friday"    aria-label="Ver plan del día Viernes">Viernes</button>
+      <button class="day-btn"        data-day="saturday"  aria-label="Ver plan del día Sábado">Sábado</button>
+      <button class="day-btn"        data-day="sunday"    aria-label="Ver plan del día Domingo">Domingo</button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+
+    <!-- Tarjeta del día -->
+    <section id="day-card" aria-label="Comidas del día seleccionado">
+      <h2 class="day-title">Lunes</h2>
+
+      <div id="meals-container">
+        <!-- Poblado por app.js -->
+      </div>
+
+      <div class="day-progress">
+        <p id="daily-progress">Progreso del d&iacute;a: 0 de 5 comidas completadas</p>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="daily-progress-fill" style="width: 0%;" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="5" aria-label="Progreso diario"></div>
+      </div>
+
+      <div class="day-actions">
+        <button id="print-btn"      class="btn-primary" aria-label="Imprimir plan semanal">Imprimir plan</button>
+        <button id="clear-week-btn" class="btn-primary" aria-label="Limpiar todo el progreso de la semana">Limpiar semana</button>
+      </div>
+    </section>
+
+    <!-- Tabla semanal -->
+    <section id="weekly-section" aria-label="Vista semanal completa">
+      <button id="toggle-week-btn" class="btn-primary" aria-label="Mostrar u ocultar la tabla semanal">Ver semana completa</button>
+
+      <div id="weekly-table-wrapper" class="collapsible">
+        <table id="weekly-table">
+          <!-- Poblado por app.js -->
+        </table>
+      </div>
+
+      <p id="weekly-progress">Progreso semanal: 0 de 35 comidas completadas</p>
+    </section>
+
+    <!-- Reglas generales del plan -->
+    <section id="rules-section" class="card" aria-label="Reglas generales del plan">
+      <h2>Reglas generales del plan</h2>
+
+      <div class="rules-grid">
+
+        <article class="rule-group">
+          <h3>Desayuno &mdash; 6:00 a 8:00 am</h3>
+          <p>Debe incluir: bebida permitida + prote&iacute;na + carbohidrato integral + 1 fruta.</p>
+        </article>
+
+        <article class="rule-group">
+          <h3>Opciones de bebida</h3>
+          <p>Leche semidescremada deslactosada con chocolate org&aacute;nico, Leche de almendras, Leche de coco, Yogur griego diet&eacute;tico, Leche de soya.</p>
+        </article>
+
+        <article class="rule-group">
+          <h3>Opciones de prote&iacute;na</h3>
+          <p>2 huevos cocinados duros/tibios/revueltos, 1 huevo, 1 oz queso bajo en grasa, 2 oz queso ricotta bajo en grasa.</p>
+        </article>
+
+        <article class="rule-group">
+          <h3>Alimentos a evitar</h3>
+          <p>Embutidos, Jugos, Coladas, Ensalada de frutas. No cambiar el pan por yuca, verde, camote, pl&aacute;tano, arroz o mote.</p>
+        </article>
+
+        <article class="rule-group">
+          <h3>Carbohidratos del desayuno</h3>
+          <p>2 rebanadas pan integral, 4 tostadas grill&eacute; integral, 1 paquete galletas integrales, 1 pan &aacute;rabe integral, 3 cucharadas soperas avena en hojuelas.</p>
+        </article>
+
+        <article class="rule-group">
+          <h3>Media ma&ntilde;ana y Merienda &mdash; 10:00 am y 4:00 pm</h3>
+          <p>5 nueces / 10 almendras / 15 pistachos / 10 avellanas + 2 medidas Glucerna en 1 taza de agua.</p>
+        </article>
+
+        <article class="rule-group">
+          <h3>Almuerzo &mdash; 1:00 a 2:00 pm</h3>
+          <p>Ensalada variada de vegetales con 5 cc aceite de oliva extra virgen, lim&oacute;n y sal.</p>
+        </article>
+
+        <article class="rule-group">
+          <h3>Cena &mdash; 7:00 a 9:00 pm</h3>
+          <p>Prote&iacute;na + carbohidrato permitido + ensalada + 1 fruta.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Opciones para variar -->
+    <section id="variety-section" class="card" aria-label="Opciones para variar la alimentación">
+      <h2>Opciones para variar</h2>
+
+      <div class="variety-grid">
+
+        <div class="variety-category">
+          <h3>Prote&iacute;nas</h3>
+          <ul>
+            <li>Pollo</li>
+            <li>Pavo</li>
+            <li>Pescado</li>
+            <li>Carne de res</li>
+            <li>Lomo de chancho</li>
+            <li>At&uacute;n en aceite de oliva</li>
+            <li>Camarones</li>
+            <li>Cangrejo</li>
+          </ul>
+        </div>
+
+        <div class="variety-category">
+          <h3>Carbohidratos permitidos</h3>
+          <ul>
+            <li>Arroz</li>
+            <li>Papa</li>
+            <li>Yuca</li>
+            <li>Verde</li>
+            <li>Pl&aacute;tano</li>
+            <li>Mote</li>
+            <li>Tallarines</li>
+            <li>Granos secos</li>
+            <li>Camote</li>
+          </ul>
+        </div>
+
+        <div class="variety-category">
+          <h3>Frutas</h3>
+          <ul>
+            <li>Manzana</li>
+            <li>Pera</li>
+            <li>Durazno</li>
+            <li>Pitahaya</li>
+            <li>Guineo</li>
+            <li>Kiwi</li>
+            <li>Tuna</li>
+            <li>Fresas</li>
+            <li>Mandarina</li>
+            <li>Uvas</li>
+            <li>Naranja</li>
+            <li>Papaya</li>
+            <li>Mel&oacute;n</li>
+            <li>Sand&iacute;a</li>
+            <li>Pi&ntilde;a</li>
+            <li>Pepino dulce</li>
+            <li>Caimito</li>
+            <li>Ciruelas</li>
+            <li>Chirimoya</li>
+            <li>Zapote</li>
+            <li>Mango peque&ntilde;o</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Lista de compras semanal -->
+    <section id="shopping-section" class="card" aria-label="Lista de compras semanal">
+      <h2>Lista de compras semanal</h2>
+
+      <div class="shopping-grid">
+
+        <div class="shopping-category">
+          <h3>Prote&iacute;nas</h3>
+          <ul>
+            <li>Pollo</li>
+            <li>Pavo</li>
+            <li>Pescado</li>
+            <li>Carne de res</li>
+            <li>Lomo de chancho</li>
+            <li>At&uacute;n en aceite de oliva</li>
+            <li>Camarones</li>
+            <li>Huevos</li>
+          </ul>
+        </div>
+
+        <div class="shopping-category">
+          <h3>Carbohidratos</h3>
+          <ul>
+            <li>Arroz</li>
+            <li>Papa</li>
+            <li>Yuca</li>
+            <li>Verde</li>
+            <li>Pl&aacute;tano</li>
+            <li>Mote</li>
+            <li>Tallarines</li>
+            <li>Granos secos</li>
+            <li>Camote</li>
+            <li>Pan integral</li>
+            <li>Tostadas grill&eacute;</li>
+            <li>Galletas integrales</li>
+            <li>Pan &aacute;rabe integral</li>
+            <li>Avena en hojuelas</li>
+          </ul>
+        </div>
+
+        <div class="shopping-category">
+          <h3>Frutas</h3>
+          <ul>
+            <li>Manzana</li>
+            <li>Pera</li>
+            <li>Durazno</li>
+            <li>Pitahaya</li>
+            <li>Guineo</li>
+            <li>Kiwi</li>
+            <li>Tuna</li>
+            <li>Fresas</li>
+            <li>Mandarina</li>
+            <li>Uvas</li>
+            <li>Naranja</li>
+            <li>Papaya</li>
+            <li>Mel&oacute;n</li>
+            <li>Sand&iacute;a</li>
+            <li>Pi&ntilde;a</li>
+            <li>Pepino dulce</li>
+            <li>Caimito</li>
+            <li>Ciruelas</li>
+            <li>Chirimoya</li>
+            <li>Zapote</li>
+            <li>Mango</li>
+          </ul>
+        </div>
+
+        <div class="shopping-category">
+          <h3>Vegetales</h3>
+          <ul>
+            <li>Lechuga</li>
+            <li>Tomate</li>
+            <li>Pepino</li>
+            <li>Zanahoria</li>
+            <li>Br&oacute;coli</li>
+            <li>Cebolla</li>
+            <li>Pimiento</li>
+            <li>Lim&oacute;n</li>
+          </ul>
+        </div>
+
+        <div class="shopping-category">
+          <h3>L&aacute;cteos y bebidas</h3>
+          <ul>
+            <li>Leche semidescremada deslactosada</li>
+            <li>Chocolate org&aacute;nico</li>
+            <li>Leche de almendras</li>
+            <li>Leche de coco</li>
+            <li>Yogur griego diet&eacute;tico</li>
+            <li>Leche de soya</li>
+            <li>Queso bajo en grasa</li>
+            <li>Queso ricotta bajo en grasa</li>
+          </ul>
+        </div>
+
+        <div class="shopping-category">
+          <h3>Frutos secos</h3>
+          <ul>
+            <li>Nueces</li>
+            <li>Almendras</li>
+            <li>Pistachos</li>
+            <li>Avellanas</li>
+          </ul>
+        </div>
+
+        <div class="shopping-category">
+          <h3>Otros</h3>
+          <ul>
+            <li>Aceite de oliva extra virgen</li>
+            <li>Sal</li>
+            <li>Glucerna</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="app-footer">
+    <p>P&aacute;gina de apoyo para organizaci&oacute;n diaria. Las cantidades y alimentos deben seguir las indicaciones de la nutricionista.</p>
+    <p class="disclaimer">* Consult&aacute; siempre con un profesional de la salud antes de comenzar cualquier plan alimenticio.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
