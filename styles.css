@@ -361,6 +361,38 @@ ul {
   display: none;
 }
 
+.weekly-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.weekly-card-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary);
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 8px;
+}
+
+.weekly-card-meal {
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.weekly-card-meal .meal-emoji {
+  font-size: 16px;
+}
+
+.weekly-card-desc {
+  color: var(--text-secondary);
+}
+
 /* ------------------------------------------------------------
    Secciones informativas — cards con borde izquierdo
    ------------------------------------------------------------ */
@@ -610,6 +642,15 @@ ul {
     display: flex;
     flex-direction: column;
     gap: 12px;
+  }
+
+  /* Forzar visibilidad del contenedor de tarjetas aunque el wrapper esté oculto */
+  #weekly-table-wrapper:not(.visible) .weekly-cards-container {
+    display: none;
+  }
+
+  #weekly-table-wrapper.visible .weekly-cards-container {
+    display: flex;
   }
 }
 
